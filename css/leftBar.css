@@ -40,3 +40,66 @@
     gap: 1rem;
 }
 
+/* Highlight the current section when navigation labels are revealed. */
+.work-page .left-bar-progress .left-btn {
+    color: #cccccc;
+    font-weight: 20;
+}
+
+.work-page .left-bar-progress .left-btn[aria-current="location"] {
+    color: #000;
+    font-weight: 400;
+}
+
+/* Keep the project navigation's rail and reading marker visible. */
+@media (min-width: 769px) {
+    .work-page .left-bar-progress {
+        align-self: flex-start;
+        overflow: visible;
+    }
+
+    .work-page .left-bar-progress .left-btn-row {
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .work-page .left-bar-progress::after {
+        content: '';
+        position: absolute;
+        right: -4.5px;
+        top: var(--reading-position, 6rem);
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+        transform: translateY(-50%);
+        pointer-events: none;
+        transition: top 0.3s ease;
+    }
+}
+
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    .work-page .left-bar-progress > .left-title,
+    .work-page .left-bar-progress .left-btn {
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    .work-page .left-bar-progress .left-btn[aria-current="location"],
+    .work-page .left-bar-progress:hover > .left-title,
+    .work-page .left-bar-progress:hover .left-btn,
+    .work-page .left-bar-progress:focus-within > .left-title,
+    .work-page .left-bar-progress:focus-within .left-btn {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .work-page .left-bar-progress::after,
+    .work-page .left-bar-progress > .left-title,
+    .work-page .left-bar-progress > .left-btn-row,
+    .work-page .left-bar-progress .left-btn {
+        transition: none;
+    }
+}
+
